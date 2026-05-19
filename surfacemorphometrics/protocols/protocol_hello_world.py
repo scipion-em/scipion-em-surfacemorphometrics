@@ -39,6 +39,71 @@ class MyPluginPrefixHelloWorld(Protocol):
     This protocol will print hello world in the console
     IMPORTANT: Classes names should be unique, better prefix them
     """
+
+    """
+        Hello World Protocol (MyPluginPrefixHelloWorld) — User Manual
+            Overview
+
+            This protocol demonstrates a minimal example of a Scipion processing
+            workflow. Its main purpose is to show how a protocol can define parameters,
+            execute simple operations, and generate outputs. In this example, the
+            protocol prints a message to the console multiple times and tracks the
+            total number of prints, optionally accumulating counts from previous runs.
+
+            Parameter Definition
+
+            The protocol defines three input parameters. The first, `message`,
+            specifies the string to print. The second, `times`, determines how many
+            times the message will be printed in the current execution. The third,
+            `previousCount`, optionally provides a count from previous runs to
+            accumulate total prints. These parameters illustrate how protocols can
+            accept user input and manage state across executions.
+
+            Execution Steps
+
+            The protocol executes two main steps. The first, `greetingsStep`,
+            iterates over the number of times specified by `times` and prints the
+            message to the console. This step shows how user-defined parameters
+            directly influence the protocol's behavior.
+
+            The second step, `createOutputStep`, calculates the total count of
+            messages printed, combining the current run with any previous counts
+            if provided. This demonstrates how protocols can generate outputs
+            that can be further used or referenced by other protocols in a workflow.
+
+            Output Management
+
+            The protocol produces a single output named `count` that records the
+            cumulative number of printed messages. This output ensures that even
+            a simple protocol can interact with Scipion’s workflow management
+            system and share results in a reproducible manner.
+
+            Information and Summary
+
+            The `_summary` method provides a concise textual description of the
+            protocol’s execution. It reports the message printed and the number
+            of times it was printed during the current run. The `_methods` method
+            extends this by reporting accumulated counts if previous runs were
+            referenced. These functions illustrate how protocols can summarize
+            execution for both user feedback and documentation purposes.
+
+            Practical Perspective
+
+            While the protocol’s functionality is minimal, it exemplifies
+            fundamental principles of Scipion protocol design: defining parameters,
+            performing controlled processing steps, producing outputs, and
+            summarizing results. It serves as a template for more complex
+            protocols, showing how user input, computation, and output tracking
+            can be combined in a clear and structured manner.
+
+            Final Perspective
+
+            This protocol is intended primarily as an educational and testing
+            tool. It demonstrates best practices for parameter handling,
+            step insertion, output definition, and summary reporting within
+            the Scipion environment, providing a foundation for building
+            more sophisticated image processing or analysis workflows.
+        """
     _label = 'Hello world'
 
     # -------------------------- DEFINE param functions ----------------------

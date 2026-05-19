@@ -41,6 +41,68 @@ class SurfMorphReconstruction(EMProtocol):
     This protocol will print hello world in the console
     IMPORTANT: Classes names should be unique, better prefix them
     """
+
+    """
+        SurfMorph Reconstruction Protocol — User Manual
+            Overview
+
+            This protocol performs a surface-based reconstruction from segmentation
+            masks, particularly those produced by tomosegmemTV or similar tools.
+            Its main purpose is to convert voxel-based segmentations into 3D surface
+            meshes using an external script, facilitating visualization and downstream
+            analysis of tomographic volumes.
+
+            Parameter Definition
+
+            The protocol defines a single mandatory input parameter, `inputSegmentation`,
+            which points to a set of tomographic masks representing segmented regions.
+            This parameter illustrates how protocols handle structured data references,
+            allowing flexible input from previous steps in a workflow.
+
+            Execution Steps
+
+            Two processing steps are executed sequentially. The first step, `generateConfig`,
+            prepares a configuration file for the reconstruction process, storing it in
+            a temporary working directory. This step ensures that the downstream
+            reconstruction script has all required parameters and file paths.
+
+            The second step, `reconstruct`, executes the actual surface reconstruction
+            by calling an external Python script `segmentation_to_meshes.py` using the
+            generated configuration. It ensures that the working directory is correctly
+            set to the repository root and prints relevant paths for debugging purposes.
+
+            Output Management
+
+            Outputs are managed through the temporary working directory, which stores
+            configuration files and any intermediate or final mesh files. While specific
+            output objects are not explicitly defined in this implementation, the
+            protocol framework allows integration of resulting meshes as standard Scipion
+            objects for further processing or visualization.
+
+            Information and Summary
+
+            The `_summary` and `_methods` functions provide textual feedback on
+            the protocol execution. They are placeholders in the current implementation,
+            but can be extended to report generated meshes, configuration files,
+            or any intermediate results for user reference.
+
+            Practical Perspective
+
+            This protocol exemplifies a pipeline step where external scripts are
+            invoked from within a Scipion protocol, highlighting best practices
+            for integrating Python-based reconstruction tools, handling inputs,
+            and managing temporary configurations. It serves as a template for
+            more complex tomographic processing workflows, emphasizing reproducibility,
+            traceability, and modularity.
+
+            Final Perspective
+
+            The SurfMorph Reconstruction protocol is intended for converting
+            segmented tomograms into 3D surfaces efficiently while remaining
+            compatible with Scipion’s workflow management. It provides a foundation
+            for advanced surface modeling and analysis in structural biology
+            applications.
+        """
     _label = 'reconstruction'
 
     # -------------------------- DEFINE param functions ----------------------
